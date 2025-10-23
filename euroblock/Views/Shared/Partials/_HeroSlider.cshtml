@@ -1,0 +1,61 @@
+<!-- Views/Home/Partials/_HeroSlider.cshtml -->
+<!-- Слайдер с поддержкой фото и видео в стиле TAU Cerámica -->
+@{
+    var dirPath = System.IO.Path.Combine(System.IO.Directory.GetCurrentDirectory(), "wwwroot/images/slider");
+    var mediaPaths = System.IO.Directory.Exists(dirPath)
+        ? System.IO.Directory.GetFiles(dirPath)
+            .Where(f => f.EndsWith(".jpg") || f.EndsWith(".jpeg") || f.EndsWith(".png") || f.EndsWith(".webp") || f.EndsWith(".mp4"))
+            .Select(f => "/images/slider/" + System.IO.Path.GetFileName(f))
+            .ToList()
+        : new List<string>();
+    var slideContents = new[]
+    {
+        new { Title = "¿Cómo funciona la filosofía Feel&Mix?", Subtitle = "Creemos que cada espacio cuenta una historia. Descubre la tuya", Link = Url.Action("Collections", "Home"), LinkText = "Explora ahora" },
+        new { Title = "Descubre la colección Sense", Subtitle = "Explora la oferta cromática y formatos únicos de nuestras novedades", Link = Url.Action("Collections", "Home"), LinkText = "Ver colección" },
+        new { Title = "Nueva Plataforma B2B", Subtitle = "Si eres un distribuidor TAU, consulta tus pedidos, facturas...y mucho más!", Link = Url.Action("B2B", "Home"), LinkText = "Acceder ahora" }
+    };
+}
+<div class="slider-frame-animation-wrapper border-animation">
+    <!-- Анимируемые рамки -->
+    <div class="border-line top-line"></div>
+    <div class="border-line bottom-line"></div>
+    <div class="border-line left-line"></div>
+    <div class="border-line right-line"></div>
+    <section class="hero-slider swiper mySwiper">
+        <div class="swiper-wrapper">
+            @{
+                var contentIndex = 0;
+            }
+            @foreach (var media in mediaPaths)
+            {
+                var isVideo = media.EndsWith(".mp4");
+                var content = slideContents[contentIndex % slideContents.Length];
+                <div class="swiper-slide">
+                    @if (isVideo)
+                    {
+                        <video autoplay muted loop playsinline style="width: 100%; height: 100vh; object-fit: cover;">
+                            <source src="@media" type="video/mp4" />
+                            Your browser does not support the video tag.
+                        </video>
+                    }
+                    else
+                    {
+                        <div style="background-image: url('@media'); background-size: cover; background-position: center; width: 100%; height: 100vh;">
+                            <div class="container text-white d-flex align-items-center justify-content-center h-100">
+                                <div class="text-center">
+                                    <h1 class="animate__animated animate__fadeIn">@content.Title</h1>
+                                    <p class="animate__animated animate__fadeIn animate__delay-1s">@content.Subtitle</p>
+                                    <a href="@content.Link" class="btn btn-primary animate__animated animate__fadeIn animate__delay-1s">@content.LinkText</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                contentIndex++;
+            }
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+    </section>
+</div>

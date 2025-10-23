@@ -1,0 +1,62 @@
+﻿/* Контейнер коллекций */
+.collections-container {
+    padding-left: 0;
+    padding-right: 0;
+    margin: 0;
+    margin-bottom: 100px; /* отступ снизу */
+    max-width: 100%; /* Убедись, что не ограничено шириной */
+    width: 100%;
+}
+
+/* Ряды коллекций */
+.collection-row {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    justify-content: center;
+    transition: transform 0.2s linear;
+    will-change: transform;
+}
+
+/* Карточка */
+.collection-tile {
+    width: 550px;
+    height: 350px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+    /* Подпись на карточке */
+    .collection-tile .overlay {
+        position: absolute;
+        inset: 0;
+        background-color: rgba(0,0,0,0.3);
+        color: #fff;
+        font-size: 1.4rem;
+        opacity: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.3s ease;
+    }
+
+    .collection-tile:hover .overlay {
+        opacity: 1;
+    }
+
+@media (max-width: 768px) {
+    .collection-row {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .collection-tile {
+        width: 45vw; /* две плитки в ряд */
+        height: 160px;
+    }
+}

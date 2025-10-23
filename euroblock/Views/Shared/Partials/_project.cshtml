@@ -1,0 +1,48 @@
+﻿@{
+    var dirPath = System.IO.Path.Combine(System.IO.Directory.GetCurrentDirectory(), "wwwroot/images/project");
+
+    var mediaPaths = System.IO.Directory.Exists(dirPath)
+        ? System.IO.Directory.GetFiles(dirPath)
+            .Where(f => f.EndsWith(".jpg") || f.EndsWith(".jpeg") || f.EndsWith(".png") || f.EndsWith(".webp") || f.EndsWith(".mp4"))
+            .Select(f => "/images/project/" + System.IO.Path.GetFileName(f))
+            .ToList()
+        : new List<string>();
+}
+
+<section class="hero-slider swiper mySwiper">
+    <div class="swiper-wrapper">
+        @foreach (var media in mediaPaths)
+        {
+            var isVideo = media.EndsWith(".mp4");
+
+            <div class="swiper-slide" style="height: 112vh; position: relative;">
+                @if (isVideo)
+                {
+                    <video autoplay muted loop playsinline style="width: 100%; height: 112%; object-fit: cover;">
+                        <source src="@media" type="video/mp4" />
+                        Your browser does not support the video tag.
+                    </video>
+                    <!-- Текст для видео -->
+                    <div class="custom-text">
+                        <h2>Проекты</h2>
+                        <p>Встречайте наши проекты</p>
+                    </div>
+                }
+                else
+                {
+                    <div style="background-image: url('@media'); background-size: cover; background-position: center; width: 100%; height: 112%; position: absolute;">
+                        <!-- Текст для изображения -->
+                        <div class="custom-text">
+                            <h2>Проекты</h2>
+                            <p>Встречайте наши проекты</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+    <!-- Навигация -->
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+</section>

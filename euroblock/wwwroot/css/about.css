@@ -1,0 +1,133 @@
+﻿/* wwwroot/css/about.css */
+/* Стили для страницы "О нас" в стиле TAU Cerámica с анимациями */
+.about-page {
+    font-family: 'Roboto', sans-serif;
+}
+
+.about-section {
+    padding: 80px 0;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+    .about-section.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .about-section.bg-light {
+        background-color: #f8f9fa;
+    }
+
+.about-title {
+    font-size: 3rem;
+    font-weight: 300;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #333;
+}
+
+.about-text {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 30px;
+    color: #666;
+}
+
+.about-image {
+    text-align: center;
+    margin-top: 40px;
+}
+
+    .about-image img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+    }
+
+.about-stats, .about-contacts, .about-production, .about-layout {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 60px;
+    opacity: 0;
+    transform: translateX(100px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+    .about-stats.visible, .about-contacts.visible, .about-production.visible, .about-layout.visible {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+.stat-item, .contact-item, .production-item, .layout-section {
+    text-align: center;
+    transform: scale(0.8);
+    transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+}
+
+    .stat-item.visible, .contact-item.visible, .production-item.visible, .layout-section.visible {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    .stat-item h3 {
+        font-size: 3rem;
+        font-weight: 700;
+        color: #f28c38;
+        margin-bottom: 10px;
+    }
+
+    .stat-item p {
+        font-size: 1rem;
+        color: #666;
+    }
+
+    .contact-item h4 {
+        font-size: 1.5rem;
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    .contact-item p {
+        font-size: 1.1rem;
+        color: #666;
+    }
+
+    .production-item h4, .layout-section h4 {
+        font-size: 1.3rem;
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    .production-item p, .layout-section p {
+        font-size: 1rem;
+        color: #666;
+        line-height: 1.5;
+    }
+
+@media (max-width: 768px) {
+    .about-title {
+        font-size: 2.5rem;
+    }
+
+    .about-text {
+        font-size: 1.1rem;
+    }
+
+    .about-stats, .about-contacts, .about-production, .about-layout {
+        flex-direction: column;
+        transform: translateX(0);
+    }
+
+    .stat-item, .contact-item, .production-item, .layout-section {
+        margin-bottom: 30px;
+        transform: scale(1);
+    }
+
+    .about-stats.visible, .about-contacts.visible, .about-production.visible, .about-layout.visible {
+        transform: translateX(0);
+    }
+}

@@ -1,0 +1,89 @@
+﻿<!-- Views/Home/Contacts.cshtml -->
+<!-- Страница "Контакты" в стиле TAU Cerámica с информацией из euroblock.info -->
+@{
+    ViewData["Title"] = "Контакты";
+}
+
+<div class="contacts-page">
+    <!-- Секция 1: Заголовок -->
+    <section class="contacts-section animate-on-scroll">
+        <div class="container">
+            <h2 class="contacts-title animate__animated animate__fadeInUp">Контакты</h2>
+        </div>
+    </section>
+
+    <!-- Секция 2: Адреса и контакты -->
+    <section class="contacts-section bg-light animate-on-scroll">
+        <div class="container">
+            <h3 class="contacts-subtitle animate__animated animate__fadeInUp">Наши контакты</h3>
+            <div class="contacts-info animate-on-scroll-horizontal">
+                <div class="contact-item animate__animated animate__zoomIn">
+                    <h4>Офис и склад</h4>
+                    <p>644085, г. Омск, пр.Мира, 185, корп. 38</p>
+                    <p>Режим работы: 08:00–17:00</p>
+                </div>
+                <div class="contact-item animate__animated animate__zoomIn animate__delay-1s">
+                    <h4>Склад</h4>
+                    <p>644049, г. Омск, ул. Окружная дорога, 24</p>
+                    <p>Режим работы: 08:00–17:00</p>
+                </div>
+                <div class="contact-item animate__animated animate__zoomIn animate__delay-2s">
+                    <h4>Связь</h4>
+                    <p>Тел: (3812) 79-05-85<br>Сот: +7 900 671-83-00<br>Email: <a href="mailto:mail@euroblock.info">mail@euroblock.info</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция 3: Форма обратной связи -->
+    <section class="contacts-section animate-on-scroll">
+        <div class="container">
+            <h3 class="contacts-subtitle animate__animated animate__fadeInUp">Форма обратной связи</h3>
+            <form id="contact-form" class="contacts-form animate__animated animate__fadeInUp animate__delay-1s">
+                <div class="form-group">
+                    <label for="name">Имя</label>
+                    <input type="text" id="name" name="name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Сообщение</label>
+                    <textarea id="message" name="message" class="form-control" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Отправить</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Секция 4: Соцсети -->
+    <section class="contacts-section bg-light animate-on-scroll">
+        <div class="container">
+            <h3 class="contacts-subtitle animate__animated animate__fadeInUp">Следите за нами</h3>
+            <div class="contacts-social animate-on-scroll-horizontal">
+                <a href="#" class="social-link animate__animated animate__zoomIn"><i class="fab fa-vk"></i> ВКонтакте</a>
+                <a href="#" class="social-link animate__animated animate__zoomIn animate__delay-1s"><i class="fab fa-telegram"></i> Telegram</a>
+                <a href="#" class="social-link animate__animated animate__zoomIn animate__delay-2s"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция 5: Карта -->
+    <section class="contacts-section animate-on-scroll">
+        <div class="container">
+            <h3 class="contacts-subtitle animate__animated animate__fadeInUp">Где нас найти</h3>
+            <div class="contacts-map animate__animated animate__fadeInUp animate__delay-1s">
+                <!-- Placeholder для карты -->
+                <div id="map" style="height: 400px; width: 100%; background-color: #ccc; display: flex; align-items: center; justify-content: center;">
+                    <p>Google Maps: пр.Мира, 185, корп. 38, Омск (добавьте API-ключ для отображения)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="https://kit.fontawesome.com/your-fontawesome-kit.js" crossorigin="anonymous"></script>
+    <script src="~/js/contacts.js" asp-append-version="true"></script>
+}

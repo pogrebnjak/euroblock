@@ -1,0 +1,35 @@
+<!-- Views/Shared/_Layout.cshtml -->
+<!-- Главный шаблон страницы с подключением contacts.css и contacts.js -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Euroblock</title>
+    <!-- Подключение стилей -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/collections.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/about.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/contacts.css" asp-append-version="true" />
+</head>
+<body>
+    @await Html.PartialAsync("Partials/_Header")
+
+    @RenderBody()
+
+    <footer>
+        <p>&copy; 2025 - Euroblock</p>
+    </footer>
+
+    <!-- Подключение скриптов -->
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script src="~/js/main.js" asp-append-version="true"></script>
+    <script src="~/js/collections.js" asp-append-version="true"></script>
+    <script src="~/js/about.js" asp-append-version="true"></script>
+    <script src="~/js/contacts.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

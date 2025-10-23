@@ -1,0 +1,31 @@
+﻿<div class="zoom-block-wrapper">
+    <div class="zoom-block-inner" id="zoomBlock">
+        <div class="zoom-grid">
+            @for (int i = 1; i <= 9; i++)
+            {
+                if (i == 5)
+                {
+                    <div class="zoom-item center-video" id="zoomTarget">
+                        <video autoplay muted loop playsinline id="zoomVideo">
+                            <source src="~/videos/colormix.mp4" type="video/mp4" />
+                        </video>
+                    </div>
+                }
+                else
+
+                {
+                        var imageUrl = Url.Content($"~/images/grid/img{i}.jpg");
+
+                        <div class="zoom-item">
+                            <img src="@imageUrl" alt="Image @i" class="img-fluid w-100 h-100 object-cover" />
+                        </div>
+                }
+            }
+        </div>
+
+        <div class="zoom-overlay" id="zoomOverlay">
+            <h2>ColorMIX</h2>
+            <a href="/colormix" class="btn btn-light mt-2">Открыть коллекцию</a>
+        </div>
+    </div>
+</div>
